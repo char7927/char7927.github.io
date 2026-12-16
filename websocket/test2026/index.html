@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/@apinator/client@2.3.0/dist/apinator.min.js"></script>
+    <script>
+      const client = new Apinator({
+        appKey: 'app_cbe0c157b60cb95ab21811d8b3ec9bff08d94364',
+        cluster: 'eu'
+      });
+      client.connect();
+      const channel = client.subscribe('my-channel');
+      channel.bind('my-event', (data) => {
+        console.log('Received:', data);
+      });
+    </script>
+  </body>
+</head>
