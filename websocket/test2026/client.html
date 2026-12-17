@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>1 c</title>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/@apinator/client@2.3.0/dist/apinator.min.js"></script>
+    <script>
+      const client = new Apinator({
+        appKey: 'app_cbe0c157b60cb95ab21811d8b3ec9bff08d94364',
+        cluster: 'eu',
+        authEndpoint: '/realtime/auth'
+      });
+      client.connect();
+      const room = client.subscribe('private-room');
+
+room.bind('realtime:subscription_succeeded', () => {
+  console.log('Joined private-room');
+});
+
+room.bind('realtime:subscription_error', (err) => {
+  // Your auth endpoint refused (403) or could not be reached.
+  console.error('Could not join private-room:', err);
+});
+
+room.bind('my-event', (data) => {
+  console.log('Received:', data);
+});
+    </script>
+  </body>
+</html>
