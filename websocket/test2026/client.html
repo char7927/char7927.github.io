@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>9 ws</title>
+    <title>10 ws</title>
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/@apinator/client@2.3.0/dist/apinator.min.js"></script>
@@ -11,8 +11,8 @@
         cluster: 'eu'
       });
       client.connect();
-      const channel = client.subscribe('presence-channel');
-      channel.bind('servr-message', (data) => {
+      const channel = client.subscribe('presence-my-channel');
+      channel.bind('my-event', (data) => {
         console.log('Received:', data);
       });
     </script>
