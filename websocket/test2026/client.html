@@ -8,10 +8,11 @@
     <script>
       const client = new Apinator({
         appKey: 'app_cbe0c157b60cb95ab21811d8b3ec9bff08d94364',
-        cluster: 'eu'
+        cluster: 'eu',
+        authEndpoint: '/realtime/auth'
       });
       client.connect();
-      const channel = client.subscribe('my-channel');
+      const channel = client.subscribe('private-channel');
       channel.bind('client-message', (data) => {
         console.log('Received:', data);
       });
