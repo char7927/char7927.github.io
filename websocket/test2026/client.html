@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>6 ws</title>
+    <title>7 ws</title>
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/@apinator/client@2.3.0/dist/apinator.min.js"></script>
     <script>
       const client = new Apinator({
         appKey: 'app_cbe0c157b60cb95ab21811d8b3ec9bff08d94364',
-        cluster: 'eu'//,
-        //authEndpoint: '/realtime/auth'
+        cluster: 'eu',
+        authEndpoint: '/realtime/auth'
       });
       client.connect();
       const channel = client.subscribe('presence-channel');
       channel.bind('client-message', (data) => {
-        console.log('Received:', data.text);
+        console.log('Received:', data);
       });
       function sendNum() {
         console.log('sending num 5');
-        channel.trigger('client-message', {text: 5});
+        channel.trigger('client-message', {"message": "5"});
       }
     </script>
     <button onclick="sendNum();">Send number</button>
