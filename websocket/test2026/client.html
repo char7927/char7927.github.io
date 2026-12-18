@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>7 ws</title>
+    <title>8 ws</title>
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/@apinator/client@2.3.0/dist/apinator.min.js"></script>
@@ -14,6 +14,9 @@
       client.connect();
       const channel = client.subscribe('presence-channel');
       channel.bind('client-message', (data) => {
+        console.log('Received:', data);
+      });
+      channel.bind('server-message', (data) => {
         console.log('Received:', data);
       });
       function sendNum() {
