@@ -12,13 +12,13 @@
         authEndpoint: '/realtime/auth'
       });
       client.connect();
-      const room = client.subscribe('private-room');
+      const room = client.subscribe('presence-room');
       
       room.bind('realtime:subscription_succeeded', () => {
-        console.log('Joined private-room');
+        console.log('Joined presence-room');
       });
       room.bind('realtime:subscription_error', (err) => {
-        console.error('Could not join private-room:', err);
+        console.error('Could not join presence-room:', err);
       });
       room.bind('my-event', (data) => {
         console.log('Received:', data);
